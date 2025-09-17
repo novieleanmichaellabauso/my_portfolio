@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOVIE LEAN MICHAELLA BAUSO — Futuristic Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Futuristic theme variables */
+    :root {
+      --bg-0: #070b14;
+      --bg-1: #0b1220;
+      --bg-2: #0f1730;
+      --card: rgba(255,255,255,0.06);
+      --card-2: rgba(255,255,255,0.08);
+      --txt-0: #e6f2ff;
+      --txt-1: #b6c6e3;
+      --neon-1: #62fce3;
+      --neon-2: #8a7dff;
+      --neon-3: #ff7ad9;
+      --accent: #00ffd1;
+      --danger: #ff5f87;
+      --success: #56ffa5;
+      --warning: #ffd166;
+      --shadow-neon: 0 0 20px rgba(98,252,227,0.25), 0 0 40px rgba(138,125,255,0.12);
+      --blur: saturate(140%) blur(6px);
+    }
+    .theme-light {
+      --bg-0: #f7f9ff;
+      --bg-1: #ffffff;
+      --bg-2: #eef3ff;
+      --card: rgba(16,24,40,0.06);
+      --card-2: rgba(16,24,40,0.08);
+      --txt-0: #0b1730;
+      --txt-1: #384766;
+      --neon-1: #3a8cff;
+      --neon-2: #7b61ff;
+      --neon-3: #ff4fbf;
+      --accent: #3a8cff;
+      --danger: #e63b6f;
+      --success: #1db954;
+      --warning: #ffb703;
+      --shadow-neon: 0 0 12px rgba(58,140,255,0.28);
+      --blur: saturate(120%) blur(4px);
+    }
+
+    /* Base styling */
+    body {
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(138,125,255,0.12), transparent 60%),
+                  radial-gradient(1000px 700px at 10% 0%, rgba(98,252,227,0.10), transparent 60%),
+                  var(--bg-0);
+      color: var(--txt-0);
+      font-feature-settings: "ss01","ss02","cv07","cv11";
+      min-height: 100vh;
+    }
+    .glass {
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      backdrop-filter: var(--blur);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .neon-border {
+      border: 1px solid rgba(98,252,227,0.35);
+      box-shadow: var(--shadow-neon);
+    }
+    .tag {
+      background: linear-gradient(180deg, rgba(98,252,227,0.12), rgba(98,252,227,0.04));
+      border: 1px solid rgba(98,252,227,0.35);
+      color: var(--txt-0);
+    }
+    .section-title {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--txt-1);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--neon-1), var(--neon-2), var(--neon-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn {
+      transition: transform .15s ease, filter .2s ease, opacity .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn:active { transform: translateY(0px) scale(.98); }
+
+    /* Hero glows */
+    .orb {
+      position: absolute; border-radius: 9999px; filter: blur(50px); opacity: .6; mix-blend-mode: screen;
+    }
+    .orb-1 { width: 360px; height: 360px; background: radial-gradient(circle, var(--neon-1), transparent 70%); top: -60px; right: -60px; }
+    .orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, var(--neon-2), transparent 70%); bottom: -60px; left: -60px; }
+    .orb-3 { width: 260px; height: 260px; background: radial-gradient(circle, var(--neon-3), transparent 70%); top: 40%; left: 10%; }
+
+    /* Timeline */
+    .timeline:before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(var(--neon-2), var(--neon-1));
+      opacity: .5;
+    }
+
+    /* Floating particles canvas */
+    #spaceCanvas { position: fixed; inset: 0; z-index: -1; }
+
+    /* Active nav indicator */
+    .active-link { color: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop { background: rgba(5,10,18,0.6); backdrop-filter: blur(6px); }
+
+    /* Carousel slides */
+    .slide { display: none; }
+    .slide.active { display: block; }
+
+    /* Hide arrows on small screens in carousels if needed */
+    @media (max-width: 480px) {
+      .hide-sm { display: none; }
+    }
+      /* Preloader */
+    #preloader { opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+    #preloader.active { opacity: 1; pointer-events: auto; }
+    @keyframes loadbar { 0% { transform: translateX(-120%);} 50% { transform: translateX(20%);} 100% { transform: translateX(120%);} }
+    @keyframes rotateHex { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 20px rgba(98,252,227,.15), 0 0 40px rgba(138,125,255,.08);} 50% { box-shadow: 0 0 26px rgba(98,252,227,.35), 0 0 60px rgba(138,125,255,.16);} }
+    @keyframes dash {
+      0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+      50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
+      100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+    }
+</style>
+</head>
+<body class="relative antialiased selection:bg-[rgba(98,252,227,0.25)] selection:text-[var(--txt-0)]">
+  <canvas id="spaceCanvas"></canvas>
+
+  <!-- Preloader Overlay -->
+  <div id="preloader" class="fixed inset-0 z-[70] flex items-center justify-center">
+    <div class="glass neon-border rounded-3xl p-8 sm:p-10 w-[min(92%,420px)] relative animate-[pulseGlow_2.4s_ease-in-out_infinite]">
+      <div class="relative w-24 h-24 mx-auto">
+        <!-- Hexagon with orbiting nodes to suggest circuits -->
+        <svg class="absolute inset-0" viewBox="0 0 100 100">
+          <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+            <polygon points="50,5 92,28 92,72 50,95 8,72 8,28" stroke="var(--neon-2)"/>
+            <path d="M20 50 H80" stroke="var(--neon-1)" opacity=".6"/>
+            <path d="M50 20 V80" stroke="var(--neon-3)" opacity=".6"/>
+            <circle cx="50" cy="5" r="2.5" fill="var(--neon-2)"></circle>
+            <circle cx="92" cy="28" r="2.5" fill="var(--neon-1)"></circle>
+            <circle cx="92" cy="72" r="2.5" fill="var(--neon-3)"></circle>
+            <circle cx="50" cy="95" r="2.5" fill="var(--neon-2)"></circle>
+            <circle cx="8" cy="72" r="2.5" fill="var(--neon-1)"></circle>
+            <circle cx="8" cy="28" r="2.5" fill="var(--neon-3)"></circle>
+          </g>
+        </svg>
+        <!-- Rotating ring -->
+        <svg class="absolute inset-0 animate-[rotateHex_6s_linear_infinite]" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-dasharray="6 10"></circle>
+        </svg>
+        <!-- Animated bracket like code cursor -->
+        <svg class="absolute inset-0" viewBox="0 0 100 100">
+          <path d="M36 30 L26 50 L36 70" stroke="var(--neon-1)" stroke-width="3" fill="none" class="[animation:dash_2s_ease-in-out_infinite]"/>
+          <path d="M64 30 L74 50 L64 70" stroke="var(--neon-3)" stroke-width="3" fill="none" class="[animation:dash_2s_ease-in-out_infinite]" style="animation-delay:.3s"/>
+        </svg>
+      </div>
+      <div class="mt-6">
+        <div class="h-2 rounded-full glass overflow-hidden relative">
+          <span class="absolute inset-y-0 left-0 w-1/3" style="background: linear-gradient(90deg, var(--neon-1), var(--neon-2)); animation: loadbar 1.8s ease-in-out infinite;"></span>
+        </div>
+        <p class="mt-3 text-center text-sm text-[var(--txt-1)]">Booting portfolio systems…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50">
+    <div class="glass">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full neon-border grid place-items-center relative overflow-hidden">
+            <span class="absolute inset-0 opacity-40" style="background: conic-gradient(from 90deg, var(--neon-1), var(--neon-2), var(--neon-3), var(--neon-1)); filter: blur(6px);"></span>
+            <span class="font-semibold text-[var(--txt-0)] relative">NB</span>
+          </div>
+          <span class="text-sm section-title">Portfolio</span>
+        </div>
+        <div class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#home" class="hover:text-[var(--accent)]">Home</a>
+          <a href="#projects" class="hover:text-[var(--accent)]">Projects</a>
+          <a href="#skills" class="hover:text-[var(--accent)]">Skills</a>
+          <a href="#experience" class="hover:text-[var(--accent)]">Experience</a>
+          <a href="#blog" class="hover:text-[var(--accent)]">Blog</a>
+          <a href="#contact" class="hover:text-[var(--accent)]">Contact</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" class="btn px-3 py-2 glass rounded-lg neon-border text-sm">
+            <span id="themeIcon" aria-hidden="true">🌙</span>
+          </button>
+          <button id="menuBtn" class="md:hidden btn px-3 py-2 glass rounded-lg neon-border text-sm">☰</button>
+        </div>
+      </nav>
+      <div id="mobileMenu" class="md:hidden hidden px-4 pb-4">
+        <div class="glass neon-border rounded-xl p-3 flex flex-col gap-2 text-sm">
+          <a href="#home" class="py-2 px-3 rounded-lg hover:bg-[rgba(255,255,255,0.06)]">Home</a>
+          <a href="#projects" class="py-2 px-3 rounded-lg hover:bg-[rgba(255,255,255,0.06)]">Projects</a>
+          <a href="#skills" class="py-2 px-3 rounded-lg hover:bg-[rgba(255,255,255,0.06)]">Skills</a>
+          <a href="#experience" class="py-2 px-3 rounded-lg hover:bg-[rgba(255,255,255,0.06)]">Experience</a>
+          <a href="#blog" class="py-2 px-3 rounded-lg hover:bg-[rgba(255,255,255,0.06)]">Blog</a>
+          <a href="#contact" class="py-2 px-3 rounded-lg hover:bg-[rgba(255,255,255,0.06)]">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative pt-14">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+      <div class="relative glass neon-border rounded-3xl overflow-hidden">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+
+        <div class="relative z-10 p-8 sm:p-12 lg:p-16 grid lg:grid-cols-2 gap-10">
+          <div class="flex flex-col justify-center">
+            <p class="section-title mb-4">Hello, I’m</p>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+              NOVIE LEAN MICHAELLA BAUSO
+            </h1>
+            <p class="mt-4 text-lg sm:text-xl text-[var(--txt-1)]">
+              <span class="gradient-text font-semibold" id="typewriter"></span>
+              crafting secure, scalable, and elegant solutions.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button id="ctaProjects" class="btn px-5 py-3 rounded-xl text-[var(--bg-1)] font-semibold"
+                style="background: linear-gradient(90deg, var(--neon-1), var(--neon-2)); box-shadow: var(--shadow-neon);">
+                Explore Projects →
+              </button>
+              <button id="downloadCV" class="btn px-5 py-3 rounded-xl glass neon-border">
+                Download CV (Sample)
+              </button>
+              <button id="copyEmail" class="btn px-5 py-3 rounded-xl glass neon-border">
+                Copy Email
+              </button>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2">
+              <span class="tag px-3 py-1 rounded-full text-xs">TypeScript</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">React</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Node</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Python</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Systems Analysis</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Cloud</span>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="space-y-6">
+              <!-- Profile Upload Card -->
+              <div class="glass neon-border rounded-2xl p-6 lg:p-8">
+                <h3 class="section-title mb-3">Profile</h3>
+                <div id="avatarDrop" class="flex items-center gap-5 sm:gap-6">
+                  <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden neon-border flex-shrink-0" style="background: radial-gradient(circle at 30% 30%, rgba(98,252,227,0.25), transparent 60%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));">
+                    <img id="avatarImg" alt="Profile photo" class="w-full h-full object-cover" src="" />
+                    <div id="avatarFallback" class="absolute inset-0 grid place-items-center text-xl font-bold text-[var(--txt-0)] opacity-80">NB</div>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-sm text-[var(--txt-1)]">Drag & drop your photo here, or click Upload. Your image stays on this device.</p>
+                    <div class="mt-3 flex items-center gap-2">
+                      <button id="avatarBtn" class="btn px-4 py-2 glass neon-border rounded-xl text-sm">Upload Photo</button>
+                      <button id="avatarClear" class="btn px-4 py-2 glass neon-border rounded-xl text-sm">Remove</button>
+                      <input id="avatarInput" type="file" accept="image/*" class="hidden" />
+                    </div>
+                    <p id="avatarNote" class="mt-2 text-xs text-[var(--txt-1)]">Recommended: Square image, at least 512×512.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Snapshot Card -->
+              <div class="glass neon-border rounded-2xl p-6 lg:p-8">
+                <h3 class="section-title mb-3">Snapshot</h3>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="rounded-xl p-4 glass">
+                    <div class="text-3xl font-bold gradient-text counter" data-target="7">0</div>
+                    <div class="text-sm text-[var(--txt-1)] mt-1">Years Experience</div>
+                  </div>
+                  <div class="rounded-xl p-4 glass">
+                    <div class="text-3xl font-bold gradient-text counter" data-target="48">0</div>
+                    <div class="text-sm text-[var(--txt-1)] mt-1">Projects Delivered</div>
+                  </div>
+                  <div class="rounded-xl p-4 glass">
+                    <div class="text-3xl font-bold gradient-text counter" data-target="12">0</div>
+                    <div class="text-sm text-[var(--txt-1)] mt-1">Certifications</div>
+                  </div>
+                  <div class="rounded-xl p-4 glass">
+                    <div class="text-3xl font-bold gradient-text counter" data-target="99">0</div>
+                    <div class="text-sm text-[var(--txt-1)] mt-1">Client Satisfaction (%)</div>
+                  </div>
+                </div>
+                <div class="mt-6">
+                  <h4 class="section-title mb-2">Availability</h4>
+                  <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full" style="background: var(--success)"></span>
+                    <span class="text-sm">Open to new opportunities</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between flex-wrap gap-4">
+        <div>
+          <p class="section-title">Selected Work</p>
+          <h2 class="text-3xl sm:text-4xl font-bold">Projects</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="relative">
+            <input id="searchInput" type="text" placeholder="Search projects..."
+                   class="w-56 sm:w-72 glass neon-border rounded-xl px-4 py-2 outline-none"
+                   />
+            <span class="absolute right-3 top-2.5 opacity-70">🔎</span>
+          </div>
+          <button id="resetFilter" class="btn px-4 py-2 glass rounded-xl neon-border">Reset</button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <button class="filter-btn tag px-3 py-1 rounded-full text-xs" data-filter="all">All</button>
+        <button class="filter-btn tag px-3 py-1 rounded-full text-xs" data-filter="web">Web</button>
+        <button class="filter-btn tag px-3 py-1 rounded-full text-xs" data-filter="ai">AI</button>
+        <button class="filter-btn tag px-3 py-1 rounded-full text-xs" data-filter="cloud">Cloud</button>
+        <button class="filter-btn tag px-3 py-1 rounded-full text-xs" data-filter="analysis">Analysis</button>
+        <button class="filter-btn tag px-3 py-1 rounded-full text-xs" data-filter="security">Security</button>
+      </div>
+
+      <div id="projectsGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Project Card Template -->
+      </div>
+
+      <div class="mt-8 text-center">
+        <button id="loadMore" class="btn px-5 py-3 rounded-xl glass neon-border">Load More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="section-title">Expertise</p>
+      <h2 class="text-3xl sm:text-4xl font-bold">Skills & Stacks</h2>
+
+      <div class="mt-8 grid lg:grid-cols-2 gap-8">
+        <div class="glass neon-border rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Strength Radar</h3>
+            <div class="flex gap-2">
+              <button data-radar="engineering" class="btn px-3 py-1 tag rounded-full text-xs">Engineering</button>
+              <button data-radar="analysis" class="btn px-3 py-1 tag rounded-full text-xs">Analysis</button>
+              <button data-radar="leadership" class="btn px-3 py-1 tag rounded-full text-xs">Leadership</button>
+            </div>
+          </div>
+          <div class="mt-4">
+            <canvas id="radarCanvas" width="600" height="400" class="w-full"></canvas>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="glass neon-border rounded-2xl p-5">
+            <h4 class="font-semibold mb-3">Primary</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag px-3 py-1 rounded-full text-xs">TypeScript</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">React</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Node.js</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Python</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">PostgreSQL</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Docker</span>
+            </div>
+            <div class="mt-4">
+              <div class="text-sm text-[var(--txt-1)] mb-1">Problem Solving</div>
+              <div class="h-2 w-full glass rounded-full overflow-hidden">
+                <div class="h-full" style="width: 92%; background: linear-gradient(90deg, var(--neon-1), var(--neon-2));"></div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <div class="text-sm text-[var(--txt-1)] mb-1">System Design</div>
+              <div class="h-2 w-full glass rounded-full overflow-hidden">
+                <div class="h-full" style="width: 88%; background: linear-gradient(90deg, var(--neon-2), var(--neon-3));"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass neon-border rounded-2xl p-5">
+            <h4 class="font-semibold mb-3">Tools & Cloud</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag px-3 py-1 rounded-full text-xs">AWS</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">GCP</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Azure</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Kubernetes</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Terraform</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">CI/CD</span>
+            </div>
+            <div class="mt-4">
+              <div class="text-sm text-[var(--txt-1)] mb-1">Observability</div>
+              <div class="h-2 w-full glass rounded-full overflow-hidden">
+                <div class="h-full" style="width: 84%; background: linear-gradient(90deg, var(--neon-1), var(--neon-3));"></div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <div class="text-sm text-[var(--txt-1)] mb-1">Security</div>
+              <div class="h-2 w-full glass rounded-full overflow-hidden">
+                <div class="h-full" style="width: 80%; background: linear-gradient(90deg, var(--neon-3), var(--neon-2));"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass neon-border rounded-2xl p-5 md:col-span-2">
+            <h4 class="font-semibold mb-3">Certifications</h4>
+            <div id="certs" class="flex flex-wrap gap-2">
+              <span class="tag px-3 py-1 rounded-full text-xs">AWS Solutions Architect</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">GCP Professional Data Engineer</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Azure Administrator</span>
+              <span class="tag px-3 py-1 rounded-full text-xs">Scrum Master</span>
+            </div>
+            <button id="addCert" class="btn mt-4 px-4 py-2 glass neon-border rounded-xl text-sm">Add Custom Certification</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="section-title">Career</p>
+      <h2 class="text-3xl sm:text-4xl font-bold">Experience</h2>
+
+      <div class="relative mt-10 timeline">
+        <div class="space-y-6">
+          <!-- Timeline item -->
+          <div class="relative pl-12">
+            <div class="absolute left-4 top-2 w-3 h-3 rounded-full" style="background: var(--neon-1); box-shadow: var(--shadow-neon);"></div>
+            <div class="glass neon-border rounded-2xl p-5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 class="font-semibold">Lead Software Engineer · NovaGrid</h3>
+                  <p class="text-sm text-[var(--txt-1)]">2022 — Present · Remote</p>
+                </div>
+                <button class="toggleItem btn px-3 py-1 tag rounded-full text-xs">Details</button>
+              </div>
+              <div class="itemBody mt-3 hidden text-sm text-[var(--txt-1)]">
+                Directed a platform migration to microservices, cutting deployment time by 70% and infra costs by 28%.
+                Introduced threat modeling and SAST/DAST gates, raising security posture to ISO 27001 compliance.
+              </div>
+            </div>
+          </div>
+          <div class="relative pl-12">
+            <div class="absolute left-4 top-2 w-3 h-3 rounded-full" style="background: var(--neon-2); box-shadow: var(--shadow-neon);"></div>
+            <div class="glass neon-border rounded-2xl p-5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 class="font-semibold">Systems Analyst · QuantifyAI</h3>
+                  <p class="text-sm text-[var(--txt-1)]">2019 — 2022 · Singapore</p>
+                </div>
+                <button class="toggleItem btn px-3 py-1 tag rounded-full text-xs">Details</button>
+              </div>
+              <div class="itemBody mt-3 hidden text-sm text-[var(--txt-1)]">
+                Translated complex business rules into scalable data pipelines. Built KPI dashboards used by 5 teams.
+              </div>
+            </div>
+          </div>
+          <div class="relative pl-12">
+            <div class="absolute left-4 top-2 w-3 h-3 rounded-full" style="background: var(--neon-3); box-shadow: var(--shadow-neon);"></div>
+            <div class="glass neon-border rounded-2xl p-5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 class="font-semibold">Full‑Stack Developer · BlueOrbit</h3>
+                  <p class="text-sm text-[var(--txt-1)]">2016 — 2019 · Manila</p>
+                </div>
+                <button class="toggleItem btn px-3 py-1 tag rounded-full text-xs">Details</button>
+              </div>
+              <div class="itemBody mt-3 hidden text-sm text-[var(--txt-1)]">
+                Delivered customer portals and APIs powering 100k+ monthly users. Championed accessibility and QA.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials Carousel -->
+      <div class="mt-14 glass neon-border rounded-2xl p-6">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold">Kind Words</h3>
+          <div class="flex gap-2">
+            <button id="prevTestimonial" class="btn px-3 py-2 glass neon-border rounded-lg hide-sm">←</button>
+            <button id="nextTestimonial" class="btn px-3 py-2 glass neon-border rounded-lg hide-sm">→</button>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="slide active">
+            <p class="text-lg">“Novie’s architectural thinking is world‑class. She makes complex systems feel simple.”</p>
+            <p class="text-sm text-[var(--txt-1)] mt-2">— CTO, NovaGrid</p>
+          </div>
+          <div class="slide">
+            <p class="text-lg">“A rare blend of analytical precision and product intuition. Truly dependable.”</p>
+            <p class="text-sm text-[var(--txt-1)] mt-2">— Director, QuantifyAI</p>
+          </div>
+          <div class="slide">
+            <p class="text-lg">“Delivers with polish and care. Our users love the performance gains.”</p>
+            <p class="text-sm text-[var(--txt-1)] mt-2">— PM, BlueOrbit</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="section-title">Insights</p>
+      <h2 class="text-3xl sm:text-4xl font-bold">Blog Highlights</h2>
+
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <article class="glass neon-border rounded-2xl p-5">
+          <div class="text-sm text-[var(--txt-1)]">Architecture</div>
+          <h3 class="font-semibold mt-1">Event‑Driven Patterns in the Real World</h3>
+          <p class="mt-2 text-sm text-[var(--txt-1)] line-clamp-3">Decoupling, idempotency, backpressure—how to keep data moving without losing your mind.</p>
+          <button class="readMore btn mt-3 px-3 py-1 tag rounded-full text-xs">Read more</button>
+          <div class="fullPost hidden mt-3 text-sm text-[var(--txt-1)]">We explore choreography vs orchestration, retries with DLQs, and traceability with distributed tracing.</div>
+        </article>
+        <article class="glass neon-border rounded-2xl p-5">
+          <div class="text-sm text-[var(--txt-1)]">Security</div>
+          <h3 class="font-semibold mt-1">Designing Threat Models Faster</h3>
+          <p class="mt-2 text-sm text-[var(--txt-1)] line-clamp-3">A practical checklist to get engineers thinking like adversaries during design.</p>
+          <button class="readMore btn mt-3 px-3 py-1 tag rounded-full text-xs">Read more</button>
+          <div class="fullPost hidden mt-3 text-sm text-[var(--txt-1)]">Covering STRIDE, attack surfaces, and automating checks in pipelines without slowing teams down.</div>
+        </article>
+        <article class="glass neon-border rounded-2xl p-5">
+          <div class="text-sm text-[var(--txt-1)]">AI</div>
+          <h3 class="font-semibold mt-1">LLM‑Powered Analysis Pipelines</h3>
+          <p class="mt-2 text-sm text-[var(--txt-1)] line-clamp-3">Blending vector search, prompt guards, and human‑in‑the‑loop for reliable insights.</p>
+          <button class="readMore btn mt-3 px-3 py-1 tag rounded-full text-xs">Read more</button>
+          <div class="fullPost hidden mt-3 text-sm text-[var(--txt-1)]">We map retrieval patterns, evaluation loops, and safe rollout strategies for enterprise use.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (Demo) -->
+  <section id="contact" class="py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="glass neon-border rounded-3xl p-6 sm:p-10">
+        <p class="section-title">Get in touch</p>
+        <h2 class="text-3xl sm:text-4xl font-bold">Contact NOVIE</h2>
+        <p class="mt-2 text-[var(--txt-1)]">This is a demo contact form. Submitting will show a confirmation on screen.</p>
+
+        <form id="contactForm" class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-1">
+            <label class="text-sm text-[var(--txt-1)]">Name</label>
+            <input required class="mt-1 w-full glass neon-border rounded-xl px-4 py-2 outline-none" placeholder="Your name">
+          </div>
+          <div class="sm:col-span-1">
+            <label class="text-sm text-[var(--txt-1)]">Email</label>
+            <input type="email" required class="mt-1 w-full glass neon-border rounded-xl px-4 py-2 outline-none" placeholder="you@example.com">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-sm text-[var(--txt-1)]">Message</label>
+            <textarea required rows="4" class="mt-1 w-full glass neon-border rounded-xl px-4 py-2 outline-none" placeholder="How can I help?"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs text-[var(--txt-1)]">
+              <span class="inline-block w-2 h-2 rounded-full" style="background: var(--warning)"></span>
+              <span>Demo only. No emails will be sent.</span>
+            </div>
+            <button class="btn px-5 py-3 rounded-xl" style="background: linear-gradient(90deg, var(--neon-1), var(--neon-2)); color: var(--bg-1); box-shadow: var(--shadow-neon);">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass neon-border rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-sm text-[var(--txt-1)]">© <span id="year"></span> NOVIE LEAN MICHAELLA BAUSO • Built with care</div>
+        <div class="flex items-center gap-3">
+          <a class="tag px-3 py-1 rounded-full text-xs" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a class="tag px-3 py-1 rounded-full text-xs" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="tag px-3 py-1 rounded-full text-xs" href="https://x.com/" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Modal -->
+  <div id="projectModal" class="fixed inset-0 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 modal-backdrop"></div>
+    <div class="relative glass neon-border rounded-2xl max-w-2xl w-full p-6 z-10">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="font-semibold">Project</h3>
+        <button id="closeModal" class="btn px-3 py-2 glass neon-border rounded-lg">✕</button>
+      </div>
+      <div id="modalBody" class="mt-4 text-sm text-[var(--txt-1)]"></div>
+      <div class="mt-4 flex items-center justify-between">
+        <div class="flex gap-2" id="modalTags"></div>
+        <div class="flex gap-2">
+          <a id="modalLive" class="btn px-4 py-2 glass neon-border rounded-xl text-sm" target="_blank" rel="noopener">Live</a>
+          <a id="modalRepo" class="btn px-4 py-2 glass neon-border rounded-xl text-sm" target="_blank" rel="noopener">Repo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 hidden">
+    <div class="glass neon-border rounded-xl px-4 py-2 text-sm">Copied!</div>
+  </div>
+
+  <script>
+    // Utilities
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+    // Preloader logic
+    const preloader = $('#preloader');
+    const showLoader = (label = 'Loading…') => {
+      preloader.querySelector('p').textContent = label;
+      preloader.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+    const hideLoader = () => {
+      preloader.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+    // Show on first load briefly
+    window.addEventListener('load', () => {
+      showLoader('Booting portfolio systems…');
+      setTimeout(hideLoader, 900);
+    });
+
+    // Intercept in-page navigation (anchor links, buttons setting hash)
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a) {
+        showLoader('Switching sections…');
+        setTimeout(hideLoader, 600);
+      }
+    });
+    window.addEventListener('hashchange', () => {
+      showLoader('Navigating…');
+      setTimeout(hideLoader, 600);
+    });
+
+    // Mobile menu toggle
+    $('#menuBtn').addEventListener('click', () => {
+      const mm = $('#mobileMenu');
+      mm.classList.toggle('hidden');
+    });
+
+    // Theme toggle
+    const themeToggle = $('#themeToggle');
+    const themeIcon = $('#themeIcon');
+    const setTheme = (mode) => {
+      if (mode === 'light') {
+        document.documentElement.classList.add('theme-light');
+        localStorage.setItem('theme', 'light');
+        themeIcon.textContent = '🌞';
+      } else {
+        document.documentElement.classList.remove('theme-light');
+        localStorage.setItem('theme', 'dark');
+        themeIcon.textContent = '🌙';
+      }
+    };
+    setTheme(localStorage.getItem('theme') || 'dark');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('theme-light') ? 'dark' : 'light';
+      showLoader(next === 'light' ? 'Switching to light mode…' : 'Switching to dark mode…');
+      setTimeout(()=>{ setTheme(next); hideLoader(); }, 500);
+    });
+
+    // Smooth scroll buttons with loader
+    $('#ctaProjects').addEventListener('click', () => { showLoader('Opening projects…'); setTimeout(()=>{ location.hash = '#projects'; }, 250); setTimeout(hideLoader, 700); });
+
+    // Typewriter
+    const roles = [
+      'Programmer',
+      'Software Analyst',
+      'Full‑Stack Engineer',
+      'Systems Designer',
+      'Cloud Practitioner'
+    ];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    const typeEl = $('#typewriter');
+    const tick = () => {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        if (charIdx >= current.length + 6) deleting = true;
+      } else {
+        charIdx--;
+        if (charIdx <= 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
+      }
+      typeEl.textContent = current.slice(0, Math.max(0, Math.min(current.length, charIdx)));
+      setTimeout(tick, deleting ? 60 : 100);
+    };
+    tick();
+
+    // Counters on view
+    const counters = $$('.counter');
+    const counterObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const target = Number(el.dataset.target || 0);
+          let cur = 0;
+          const inc = Math.max(1, Math.round(target / 60));
+          const step = () => {
+            cur += inc;
+            if (cur >= target) { el.textContent = target; return; }
+            el.textContent = cur;
+            requestAnimationFrame(step);
+          };
+          step();
+          obs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // Space particles background
+    const space = $('#spaceCanvas');
+    const ctx = space.getContext('2d');
+    let W, H, stars = [];
+    const initSpace = () => {
+      W = space.width = window.innerWidth;
+      H = space.height = window.innerHeight;
+      stars = Array.from({length: Math.min(120, Math.floor(W * H / 12000))}).map(() => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        z: Math.random() * 1 + 0.2,
+        r: Math.random() * 1.6 + 0.2,
+        a: Math.random() * Math.PI * 2
+      }));
+    };
+    const drawSpace = () => {
+      ctx.clearRect(0,0,W,H);
+      for (const s of stars) {
+        s.x += Math.cos(s.a) * s.z;
+        s.y += Math.sin(s.a) * s.z;
+        if (s.x < -10 || s.x > W + 10 || s.y < -10 || s.y > H + 10) {
+          s.x = Math.random() * W; s.y = -5; s.a = Math.random() * Math.PI * 2;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2);
+        g.addColorStop(0, getComputedStyle(document.documentElement).getPropertyValue('--neon-1').trim());
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSpace);
+    };
+    initSpace(); drawSpace();
+    window.addEventListener('resize', initSpace);
+
+    // Projects data (small sample)
+    const allProjects = [
+      {
+        id: 'p1',
+        title: 'AstraFlow — Serverless Analytics',
+        desc: 'Near‑real‑time analytics with streaming ETL and cost‑aware autoscaling.',
+        tags: ['cloud','analysis','web'],
+        live: 'https://example.com',
+        repo: 'https://example.com',
+      },
+      {
+        id: 'p2',
+        title: 'SentriGuard — AppSec Toolkit',
+        desc: 'Threat modeling, SAST orchestration, and dependency risk scoring.',
+        tags: ['security','analysis'],
+        live: 'https://example.com',
+        repo: 'https://example.com',
+      },
+      {
+        id: 'p3',
+        title: 'Voyager UI — Design System',
+        desc: 'Composable components with accessibility and motion guidelines.',
+        tags: ['web'],
+        live: 'https://example.com',
+        repo: 'https://example.com',
+      },
+      {
+        id: 'p4',
+        title: 'OrionML — Feature Store',
+        desc: 'Unified features with lineage, drift alerts, and batch/online sync.',
+        tags: ['ai','cloud','analysis'],
+        live: 'https://example.com',
+        repo: 'https://example.com',
+      },
+      {
+        id: 'p5',
+        title: 'NimbusOps — K8s Toolkit',
+        desc: 'Cluster insights, cost reports, and blue‑green deploys.',
+        tags: ['cloud','web'],
+        live: 'https://example.com',
+        repo: 'https://example.com',
+      },
+      {
+        id: 'p6',
+        title: 'QueryLens — Data Profiler',
+        desc: 'Schema explorer, PII detection, and performance hints.',
+        tags: ['analysis','security'],
+        live: 'https://example.com',
+        repo: 'https://example.com',
+      },
+    ];
+
+    const projectsGrid = $('#projectsGrid');
+    let visibleCount = 6;
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    const renderProjectCard = (p) => {
+      const tagBadges = p.tags.map(t => `<span class="tag px-2 py-0.5 rounded-full text-[10px]">${t}</span>`).join(' ');
+      return `
+        <article class="project glass neon-border rounded-2xl p-5 flex flex-col gap-4" data-tags="${p.tags.join(',')}" data-title="${p.title.toLowerCase()}">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-semibold">${p.title}</h3>
+              <p class="mt-1 text-sm text-[var(--txt-1)]">${p.desc}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl grid place-items-center" style="background: linear-gradient(180deg, rgba(98,252,227,0.12), rgba(138,125,255,0.14)); border: 1px solid rgba(98,252,227,0.35);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17V7l8-4 8 4v10l-8 4-8-4Z" stroke="currentColor" stroke-opacity=".6"/>
+                <path d="M12 3v18M4 7l8 4 8-4" stroke="currentColor" stroke-opacity=".35"/>
+              </svg>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex gap-1 flex-wrap">${tagBadges}</div>
+            <div class="flex gap-2">
+              <button class="btn px-3 py-1 tag rounded-full text-xs open-modal" data-id="${p.id}">Details</button>
+              <a class="btn px-3 py-1 glass neon-border rounded-full text-xs" href="${p.live}" target="_blank" rel="noopener">Live</a>
+            </div>
+          </div>
+        </article>
+      `;
+    };
+
+    const renderProjects = () => {
+      // Filter & search
+      const filtered = allProjects.filter(p => {
+        const matchesFilter = activeFilter === 'all' || p.tags.includes(activeFilter);
+        const matchesSearch = p.title.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+        return matchesFilter && matchesSearch;
+      });
+      const toShow = filtered.slice(0, visibleCount);
+      // Selective update without flashing
+      projectsGrid.innerHTML = toShow.map(renderProjectCard).join('');
+      // Attach modal events
+      $$('.open-modal', projectsGrid).forEach(btn => {
+        btn.addEventListener('click', () => { showLoader('Opening project…'); setTimeout(()=>openModal(btn.dataset.id), 350); setTimeout(hideLoader, 850); });
+      });
+      // Load more visibility
+      $('#loadMore').style.display = filtered.length > visibleCount ? 'inline-flex' : 'none';
+    };
+
+    // Filters
+    $$('.filter-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        activeFilter = b.dataset.filter;
+        visibleCount = 6;
+        renderProjects();
+        $$('.filter-btn').forEach(x => x.classList.remove('ring-2'));
+        b.classList.add('ring-2');
+      });
+    });
+    $('#resetFilter').addEventListener('click', () => {
+      activeFilter = 'all'; searchQuery = ''; visibleCount = 6;
+      $('#searchInput').value = '';
+      renderProjects();
+      $$('.filter-btn').forEach(x => x.classList.remove('ring-2'));
+    });
+    $('#searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      visibleCount = 6; renderProjects();
+    });
+    $('#loadMore').addEventListener('click', () => { visibleCount += 6; renderProjects(); });
+
+    // Modal logic
+    const modal = $('#projectModal');
+    const openModal = (id) => {
+      const p = allProjects.find(x => x.id === id);
+      if (!p) return;
+      $('#modalTitle').textContent = p.title;
+      $('#modalBody').textContent = p.desc;
+      const tags = p.tags.map(t => `<span class="tag px-2 py-0.5 rounded-full text-[10px]">${t}</span>`).join(' ');
+      $('#modalTags').innerHTML = tags;
+      $('#modalLive').href = p.live;
+      $('#modalRepo').href = p.repo;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+    $('#closeModal').addEventListener('click', () => {
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal.firstElementChild) { // backdrop
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+      }
+    });
+
+    // Radar chart
+    const radarEl = $('#radarCanvas');
+    const rctx = radarEl.getContext('2d');
+    const radarSets = {
+      engineering: { axes: ['Frontend','Backend','DevOps','Security','Data','Testing'], values: [85, 88, 80, 78, 72, 86] },
+      analysis: { axes: ['Requirements','Modeling','Data Flow','Stakeholders','KPIs','Risk'], values: [90, 84, 82, 86, 80, 78] },
+      leadership: { axes: ['Strategy','Mentoring','Delivery','Communication','Planning','Quality'], values: [82, 88, 86, 90, 84, 88] }
+    };
+    let currentRadar = 'engineering';
+    const drawRadar = () => {
+      const { axes, values } = radarSets[currentRadar];
+      const w = radarEl.width, h = radarEl.height;
+      rctx.clearRect(0,0,w,h);
+      const cx = w/2, cy = h/2, radius = Math.min(w,h)/2 - 40;
+      const steps = 4;
+      // Grid
+      for (let s=1; s<=steps; s++) {
+        const r = radius * (s/steps);
+        rctx.beginPath();
+        rctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        rctx.moveTo(cx + r, cy);
+        for (let i=1;i<axes.length;i++){
+          const a = (Math.PI * 2 * i / axes.length) - Math.PI/2;
+          rctx.lineTo(cx + r*Math.cos(a), cy + r*Math.sin(a));
+        }
+        rctx.closePath();
+        rctx.stroke();
+      }
+      // Axes labels
+      rctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--txt-1').trim();
+      rctx.font = '12px ui-sans-serif, system-ui';
+      axes.forEach((label,i)=>{
+        const a = (Math.PI * 2 * i / axes.length) - Math.PI/2;
+        const tx = cx + (radius + 16) * Math.cos(a);
+        const ty = cy + (radius + 16) * Math.sin(a);
+        rctx.fillText(label, tx-20, ty+4);
+      });
+      // Data
+      const grad = rctx.createLinearGradient(0,0,w,h);
+      grad.addColorStop(0, getComputedStyle(document.documentElement).getPropertyValue('--neon-1').trim());
+      grad.addColorStop(1, getComputedStyle(document.documentElement).getPropertyValue('--neon-2').trim());
+      rctx.beginPath();
+      values.forEach((v,i)=>{
+        const a = (Math.PI * 2 * i / values.length) - Math.PI/2;
+        const r = radius * (v/100);
+        const x = cx + r * Math.cos(a);
+        const y = cy + r * Math.sin(a);
+        if (i===0) rctx.moveTo(x,y); else rctx.lineTo(x,y);
+      });
+      rctx.closePath();
+      rctx.fillStyle = grad;
+      rctx.globalAlpha = 0.25; rctx.fill(); rctx.globalAlpha = 1;
+      rctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      rctx.lineWidth = 2; rctx.stroke();
+    };
+    drawRadar();
+    $$('[data-radar]').forEach(btn=>{
+      btn.addEventListener('click', () => {
+        currentRadar = btn.dataset.radar;
+        drawRadar();
+      });
+    });
+
+    // Experience toggles
+    $$('.toggleItem').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const body = b.closest('.glass').querySelector('.itemBody');
+        body.classList.toggle('hidden');
+      })
+    });
+
+    // Testimonials carousel
+    let slideIndex = 0;
+    const slides = $$('.slide');
+    const showSlide = (n) => {
+      slides.forEach(s=>s.classList.remove('active'));
+      slideIndex = (n + slides.length) % slides.length;
+      slides[slideIndex].classList.add('active');
+    };
+    $('#prevTestimonial').addEventListener('click', ()=>showSlide(slideIndex-1));
+    $('#nextTestimonial').addEventListener('click', ()=>showSlide(slideIndex+1));
+    setInterval(()=>showSlide(slideIndex+1), 6000);
+
+    // Blog read more
+    $$('.readMore').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        showLoader('Fetching article…');
+        const post = btn.closest('article');
+        setTimeout(()=>{
+          post.querySelector('.fullPost').classList.toggle('hidden');
+          hideLoader();
+        }, 500);
+      });
+    });
+
+    // Copy Email
+    const toast = $('#toast');
+    const showToast = (msg='Copied!') => {
+      toast.firstElementChild.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(()=>toast.classList.add('hidden'), 1600);
+    };
+    $('#copyEmail').addEventListener('click', async ()=>{
+      try {
+        await navigator.clipboard.writeText('novieleanmichaellabauso@example.com');
+        showToast('Email copied!');
+      } catch {
+        showToast('Copy not supported');
+      }
+    });
+
+    // Download CV (Sample)
+    $('#downloadCV').addEventListener('click', ()=>{
+      const data = {
+        name: 'NOVIE LEAN MICHAELLA BAUSO',
+        title: 'Programmer & Software Analyst',
+        summary: 'Secure, scalable systems. Product‑driven engineering.',
+        skills: ['TypeScript','React','Node','Python','Cloud','Security','Systems Analysis'],
+        experience: [
+          { role:'Lead Software Engineer', company:'NovaGrid', years:'2022—Present' },
+          { role:'Systems Analyst', company:'QuantifyAI', years:'2019—2022' },
+          { role:'Full‑Stack Developer', company:'BlueOrbit', years:'2016—2019' },
+        ]
+      };
+      const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'NOVIE-LEAN-MICHAELLA-BAUSO-CV-SAMPLE.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Avatar upload (local only)
+    const avatarInput = $('#avatarInput');
+    const avatarBtn = $('#avatarBtn');
+    const avatarImg = $('#avatarImg');
+    const avatarFallback = $('#avatarFallback');
+    const avatarDrop = $('#avatarDrop');
+    const avatarClear = $('#avatarClear');
+
+    const loadAvatarFromStorage = () => {
+      try {
+        const data = localStorage.getItem('portfolio_avatar');
+        if (data) {
+          avatarImg.src = data;
+          avatarFallback.style.display = 'none';
+        }
+      } catch {}
+    };
+    loadAvatarFromStorage();
+
+    const handleFiles = (file) => {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarImg.src = reader.result;
+        avatarFallback.style.display = 'none';
+        try { localStorage.setItem('portfolio_avatar', reader.result); } catch {}
+      };
+      reader.readAsDataURL(file);
+    };
+
+    avatarBtn.addEventListener('click', ()=> avatarInput.click());
+    avatarInput.addEventListener('change', (e)=> handleFiles(e.target.files[0]));
+
+    // Drag & drop
+    ['dragenter','dragover'].forEach(evt => avatarDrop.addEventListener(evt, (e)=>{
+      e.preventDefault(); e.stopPropagation();
+      avatarDrop.classList.add('ring-2');
+    }));
+    ['dragleave','drop'].forEach(evt => avatarDrop.addEventListener(evt, (e)=>{
+      e.preventDefault(); e.stopPropagation();
+      avatarDrop.classList.remove('ring-2');
+    }));
+    avatarDrop.addEventListener('drop', (e)=>{
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      handleFiles(file);
+    });
+
+    avatarClear.addEventListener('click', ()=>{
+      avatarImg.src = '';
+      avatarFallback.style.display = '';
+      try { localStorage.removeItem('portfolio_avatar'); } catch {}
+    });
+
+    // Add custom certification
+    $('#addCert').addEventListener('click', ()=>{
+      const name = prompt('Add a certification (e.g., "CKA", "PMP")');
+      if (!name) return;
+      const tag = document.createElement('span');
+      tag.className = 'tag px-3 py-1 rounded-full text-xs';
+      tag.textContent = name;
+      $('#certs').appendChild(tag);
+    });
+
+    // Contact form demo
+    $('#contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      showLoader('Sending message…');
+      setTimeout(()=>{
+        hideLoader();
+        alert('Thanks for reaching out! This is a demo form — no email was sent.');
+        e.target.reset();
+      }, 900);
+    });
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Active link on scroll
+    const sections = ['home','projects','skills','experience','blog','contact'].map(id => document.getElementById(id));
+    const navLinks = $$('header a');
+    const actObs = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if (ent.isIntersecting) {
+          const id = ent.target.id;
+          navLinks.forEach(a=>{
+            a.classList.toggle('active-link', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.6 });
+    sections.forEach(s=>actObs.observe(s));
+
+    // Initial render for projects
+    renderProjects();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9804cd828273bc52',t:'MTc1ODA3MjI1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
